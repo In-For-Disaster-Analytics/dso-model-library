@@ -5,11 +5,15 @@ on:
     branches: [main]
     paths:
       - models/incore-dislocation/**
+      - '!models/incore-dislocation/app.json'  # not in the image; recording a digest must not rebuild
+      - '!models/incore-dislocation/model.yaml'
       - .github/workflows/incore-dislocation.yml
       - .github/workflows/model-image.yml
   pull_request:
     paths:
       - models/incore-dislocation/**
+      - '!models/incore-dislocation/app.json'  # not in the image; recording a digest must not rebuild
+      - '!models/incore-dislocation/model.yaml'
       - .github/workflows/incore-dislocation.yml
       - .github/workflows/model-image.yml
   workflow_dispatch:

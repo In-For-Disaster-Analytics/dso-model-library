@@ -8,7 +8,7 @@
   "runtimeOptions": [
     "SINGULARITY_RUN"
   ],
-  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-incore-dislocation@sha256:REPLACE_IN_A4",
+  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-incore-dislocation@sha256:66875be7de2cec2624d7f269aebb51e009a63677b6a5f1715813bddbb5dfdecd",
   "jobType": "BATCH",
   "maxJobs": -1,
   "maxJobsPerUser": -1,

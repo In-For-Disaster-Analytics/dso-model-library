@@ -10,11 +10,11 @@ version: 0.1.0
 license: MIT
 upstream:
   source: this repository (models/debris-volume)
-  commit: null  # filled at A3
+  commit: 45f925f  # image built from this commit
 readiness: runs-on-sample  # becomes runs-on-marshall-fire after the A7 run
 container:
   image: ghcr.io/in-for-disaster-analytics/dso-debris-volume
-  digest: null  # filled at A4 from the published image
+  digest: sha256:ca1e73d95371c239e168048a8670fa99119a436b22875c96d8f4b320ad95f8ef  # CI run on commit 45f925f, tag sha-45f925f
 tapis_app:
   id: dso-debris-volume
   version: 0.1.0

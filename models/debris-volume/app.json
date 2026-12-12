@@ -8,7 +8,7 @@
   "runtimeOptions": [
     "SINGULARITY_RUN"
   ],
-  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-debris-volume@sha256:REPLACE_IN_A4",
+  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-debris-volume@sha256:ca1e73d95371c239e168048a8670fa99119a436b22875c96d8f4b320ad95f8ef",
   "jobType": "BATCH",
   "maxJobs": -1,
   "maxJobsPerUser": -1,

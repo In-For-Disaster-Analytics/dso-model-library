@@ -5,11 +5,15 @@ on:
     branches: [main]
     paths:
       - models/debris-volume/**
+      - '!models/debris-volume/app.json'  # not in the image; recording a digest must not rebuild
+      - '!models/debris-volume/model.yaml'
       - .github/workflows/debris-volume.yml
       - .github/workflows/model-image.yml
   pull_request:
     paths:
       - models/debris-volume/**
+      - '!models/debris-volume/app.json'  # not in the image; recording a digest must not rebuild
+      - '!models/debris-volume/model.yaml'
       - .github/workflows/debris-volume.yml
       - .github/workflows/model-image.yml
   workflow_dispatch:
