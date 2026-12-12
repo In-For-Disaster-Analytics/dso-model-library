@@ -18,12 +18,12 @@ upstream:
 readiness: runs-on-sample  # synthetic tables only; real inputs pending (see inputs below)
 container:
   image: ghcr.io/in-for-disaster-analytics/dso-incore-dislocation
-  digest: sha256:66875be7de2cec2624d7f269aebb51e009a63677b6a5f1715813bddbb5dfdecd  # CI run on commit 45f925f, tag sha-45f925f
+  digest: sha256:66875be7de2cec2624d7f269aebb51e009a63677b6a5f1715813bddbb5dfdecd  # CI run on commit 45f925f; the Tapis app uses tag sha-45f925f (Tapis caps image refs at 128 characters)
 tapis_app:
   id: dso-incore-dislocation
   version: 0.1.0
   system: ls6
-  queue: vm-small
+  queue: normal  # vm-small VMs lack x86-64-v2, which numpy >= 2.4 requires
 
 parameters:
   - name: seed
@@ -61,11 +61,11 @@ inputs:
       factors, converted to Beta parameters (params/README.md). A job input replaces it.
 
 outputs:
-  - archived_file: output/dislocation_by_block_group.csv
+  - archived_file: dislocation_by_block_group.csv
     standard_variable: household__dislocation_count  # proposed
     unit: households
     format: CSV
-  - archived_file: output/summary.json
+  - archived_file: summary.json
     standard_variable: household__dislocation_count_bounds  # proposed
     unit: households
     format: JSON

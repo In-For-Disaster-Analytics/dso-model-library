@@ -11,15 +11,15 @@ license: MIT
 upstream:
   source: this repository (models/debris-volume)
   commit: 45f925f  # image built from this commit
-readiness: runs-on-sample  # becomes runs-on-marshall-fire after the A7 run
+readiness: runs-on-marshall-fire  # ls6 test job edb8ed84 (2026-12-11), matches the local run
 container:
   image: ghcr.io/in-for-disaster-analytics/dso-debris-volume
-  digest: sha256:ca1e73d95371c239e168048a8670fa99119a436b22875c96d8f4b320ad95f8ef  # CI run on commit 45f925f, tag sha-45f925f
+  digest: sha256:ca1e73d95371c239e168048a8670fa99119a436b22875c96d8f4b320ad95f8ef  # CI run on commit 45f925f; the Tapis app uses tag sha-45f925f (Tapis caps image refs at 128 characters)
 tapis_app:
   id: dso-debris-volume
   version: 0.1.0
   system: ls6
-  queue: vm-small
+  queue: normal  # vm-small VMs lack x86-64-v2, which numpy >= 2.4 requires
 
 parameters:
   - name: vertical_offset
@@ -57,11 +57,11 @@ inputs:
     optional: true
 
 outputs:
-  - archived_file: output/buildings.geojson
+  - archived_file: buildings.geojson
     standard_variable: building__post-fire_damage_status  # proposed; also carries per-building volumes (m3)
     unit: "1"
     format: GeoJSON
-  - archived_file: output/summary.json
+  - archived_file: summary.json
     standard_variable: burned_building__debris_volume  # proposed
     unit: m3
     format: JSON

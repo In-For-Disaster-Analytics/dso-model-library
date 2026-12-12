@@ -8,7 +8,7 @@
   "runtimeOptions": [
     "SINGULARITY_RUN"
   ],
-  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-incore-dislocation@sha256:66875be7de2cec2624d7f269aebb51e009a63677b6a5f1715813bddbb5dfdecd",
+  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-incore-dislocation:sha-45f925f",
   "jobType": "BATCH",
   "maxJobs": -1,
   "maxJobsPerUser": -1,
@@ -20,7 +20,7 @@
     "execSystemExecDir": "${JobWorkingDir}",
     "execSystemInputDir": "${JobWorkingDir}",
     "execSystemOutputDir": "${JobWorkingDir}/output",
-    "execSystemLogicalQueue": "vm-small",
+    "execSystemLogicalQueue": "normal",
     "archiveSystemId": "cloud.data",
     "archiveSystemDir": "HOST_EVAL($HOME)/tapis-jobs-archive/${JobCreateDate}/${JobName}-${JobUUID}",
     "archiveOnAppError": true,
@@ -58,7 +58,18 @@
         "includes": [],
         "excludes": [],
         "includeLaunchFiles": true
-      }
+      },
+      "containerArgs": [
+        {
+          "name": "No home directory",
+          "description": "Do not mount the user's home directory into the container (security control).",
+          "inputMode": "FIXED",
+          "arg": "--no-home",
+          "notes": {
+            "isHidden": true
+          }
+        }
+      ]
     },
     "fileInputs": [
       {
@@ -121,9 +132,8 @@
     "isInteractive": false,
     "category": "Data Processing",
     "queueFilter": [
-      "vm-small",
-      "development",
-      "normal"
+      "normal",
+      "development"
     ]
   }
 }
