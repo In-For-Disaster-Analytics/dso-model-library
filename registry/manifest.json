@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-12",
+  "by": "tools/register.py plans, applied through the DYNAMO tool server's create_standard_variable and create_model, then owner GraphQL updates for the 14 presentation links",
+  "standard_variables": [
+    "https://w3id.org/okn/i/mint/land_surface__post-fire_elevation",
+    "https://w3id.org/okn/i/mint/land_surface__pre-fire_elevation",
+    "https://w3id.org/okn/i/mint/building__presence",
+    "https://w3id.org/okn/i/mint/building__footprint",
+    "https://w3id.org/okn/i/mint/building__post-fire_damage_status",
+    "https://w3id.org/okn/i/mint/burned_building__debris_volume",
+    "https://w3id.org/okn/i/mint/census_block__boundary",
+    "https://w3id.org/okn/i/mint/housing_unit__inventory",
+    "https://w3id.org/okn/i/mint/census_block_group__demographic_shares",
+    "https://w3id.org/okn/i/mint/building__value_loss_distribution_parameters",
+    "https://w3id.org/okn/i/mint/household__dislocation_count",
+    "https://w3id.org/okn/i/mint/household__dislocation_count_bounds"
+  ],
+  "models": {
+    "debris-volume": {
+      "configuration_id": "https://w3id.org/okn/i/mint/post-fire-debris-volume-cfg",
+      "objects": [
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-1",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-cfg",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-footprints",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-footprints-vp",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-post-surface",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-post-surface-vp",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-pre-buildings",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-pre-buildings-vp",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-pre-ground",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-pre-ground-vp",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-pre-surface",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-input-pre-surface-vp",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-output-buildings-geojson",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-output-buildings-geojson-vp",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-output-summary-json",
+        "https://w3id.org/okn/i/mint/post-fire-debris-volume-output-summary-json-vp"
+      ]
+    },
+    "incore-dislocation": {
+      "configuration_id": "https://w3id.org/okn/i/mint/household-dislocation-in-core-cfg",
+      "objects": [
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-1",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-cfg",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-block-groups",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-block-groups-vp",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-blocks",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-blocks-vp",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-buildings",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-buildings-vp",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-housing-units",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-housing-units-vp",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-value-loss",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-input-value-loss-vp",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-output-dislocation-by-block-group-csv",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-output-dislocation-by-block-group-csv-vp",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-output-summary-json",
+        "https://w3id.org/okn/i/mint/household-dislocation-in-core-output-summary-json-vp"
+      ]
+    }
+  },
+  "pipeline_steps": {
+    "debris-volume": "https://w3id.org/okn/i/mint/etl/dso-debris-volume",
+    "incore-dislocation": "https://w3id.org/okn/i/mint/etl/dso-incore-dislocation",
+    "owner": "wmobley",
+    "visibility": "private",
+    "created": "2026-12-12",
+    "delete_with": "delete_etl_function_piece (owner; works for any ETL process the caller owns)"
+  }
+}

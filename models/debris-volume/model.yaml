@@ -1,5 +1,4 @@
-# Catalog record for tools/register.py (step A6). Standard variable names are proposals until A6 checks them
-# against the existing catalog; nothing here has been written to the catalog yet.
+# Catalog record for tools/register.py. Standard variables are defined in registry/standard_variables.yaml.
 label: Post-fire debris volume
 description: >-
   Labels each pre-fire house burned, standing or unclear by comparing a post-fire surface survey (for example a
@@ -8,6 +7,7 @@ description: >-
   against the original analysis only, not against debris haul records or other fires.
 version: 0.1.0
 license: MIT
+keywords: [wildfire, debris, building damage, lidar, drone survey]
 upstream:
   source: this repository (models/debris-volume)
   commit: 45f925f  # image built from this commit
@@ -27,42 +27,43 @@ parameters:
     default: estimate
   - name: shift_east_m
     unit: m
-    default: 0
+    default: 0.0
   - name: shift_north_m
     unit: m
-    default: 0
+    default: 0.0
 
 inputs:
   - app_input_name: post_surface
-    standard_variable: land_surface__post-fire_elevation  # proposed
+    standard_variable: land_surface__post-fire_elevation
     unit: m
     format: GeoTIFF
   - app_input_name: pre_ground
-    standard_variable: land_surface__bare-earth_elevation  # proposed
+    standard_variable: land_surface__elevation  # already in the catalog
     unit: m
     format: GeoTIFF
   - app_input_name: pre_surface
-    standard_variable: land_surface__pre-fire_elevation  # proposed
+    standard_variable: land_surface__pre-fire_elevation
     unit: m
     format: GeoTIFF
   - app_input_name: pre_buildings
-    standard_variable: building__presence  # proposed
+    in_flow: false  # optional app input a flow never supplies; the flow step leaves it out
+    standard_variable: building__presence
     unit: "1"
     format: GeoTIFF
     optional: true
   - app_input_name: footprints
-    standard_variable: building__footprint  # proposed
+    standard_variable: building__footprint
     unit: "1"
     format: GeoJSON
     optional: true
 
 outputs:
   - archived_file: buildings.geojson
-    standard_variable: building__post-fire_damage_status  # proposed; also carries per-building volumes (m3)
+    standard_variable: building__post-fire_damage_status  # also carries per-building volumes (m3)
     unit: "1"
     format: GeoJSON
   - archived_file: summary.json
-    standard_variable: burned_building__debris_volume  # proposed
+    standard_variable: burned_building__debris_volume
     unit: m3
     format: JSON
 

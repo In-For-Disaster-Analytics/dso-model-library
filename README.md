@@ -30,6 +30,22 @@ Images target `ls6` (x86-64 Linux):
 docker build --platform linux/amd64 -t dso-debris-volume:local models/debris-volume
 ```
 
+## Register in the DYNAMO catalog
+
+`tools/register.py` reads each `model.yaml` and `registry/standard_variables.yaml` and writes the catalog calls, in
+order, to `register-plan/` (one JSON file each). It sends nothing: the calls are made through the DYNAMO MCP server
+(`create_standard_variable`, `create_model`, `create_etl_app_piece`), which dry-runs by default. Needs PyYAML.
+
+```
+python tools/register.py            # all models
+python tools/register.py --only debris-volume
+```
+
+Each model gets a catalog entry (`create_model`) and a pipeline step bound to its Tapis app
+(`create_etl_app_piece`). No flow is registered: the models are linked by shared standard variables, and DYNAMO
+proposes the chain from a target variable (`propose_for_flow`). `registry/manifest.json` lists what has been
+created in the catalog, for rollback.
+
 ## Data rule
 
 Survey data, lidar products and household-level data never go into this repository or an image. Tests use

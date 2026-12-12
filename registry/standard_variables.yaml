@@ -1,0 +1,44 @@
+# Standard variables the models in this repository use. `existing: true` marks one already in the DYNAMO catalog,
+# which register.py only checks and never creates. The rest are new; register.py proposes creating them, with the
+# name as the catalog id (https://w3id.org/okn/i/mint/<name>), like land_surface__elevation.
+land_surface__elevation:
+  existing: true
+  description: Bare-earth ground elevation (already in the catalog, used by many models).
+land_surface__post-fire_elevation:
+  description: >-
+    Elevation of the top of whatever stands on the ground after a fire (roofs, walls, rubble, trees), for example a
+    surface model from a drone survey. Metres.
+land_surface__pre-fire_elevation:
+  description: >-
+    Elevation of the top of whatever stood on the ground before a fire (roofs, trees), for example a first-return
+    surface model from lidar. Metres.
+building__presence:
+  description: Raster mask, 1 where a building stood before the event and 0 elsewhere.
+building__footprint:
+  description: Building outlines as polygons (for example Microsoft US Building Footprints).
+building__post-fire_damage_status:
+  description: >-
+    Per building: burned, standing or unclear after a fire, with footprint area and pre-fire, above-grade and
+    below-grade volumes (m3). GeoJSON features.
+burned_building__debris_volume:
+  description: Total pre-fire volume of burned buildings and the material left above and below grade, in cubic metres.
+census_block__boundary:
+  description: Census block polygons with their block id (for example Census TIGER/Line blocks).
+housing_unit__inventory:
+  description: >-
+    One row per housing unit with its Census block and household characteristics, as IN-CORE's housing unit
+    allocation expects (for example built by pyncoda from public Census tables).
+census_block_group__demographic_shares:
+  description: >-
+    Per Census block group, the shares of households by race, ethnicity and tenure that IN-CORE's population
+    dislocation uses. Percent.
+building__value_loss_distribution_parameters:
+  description: >-
+    Per damage state, Beta distribution parameters (alpha, beta, lower and upper bound) for the share of a building's
+    value that is lost.
+household__dislocation_count:
+  description: Number of households dislocated, per Census block group.
+household__dislocation_count_bounds:
+  description: >-
+    Mean, minimum and maximum dislocated households over the model's random draws, and the upper bound of all
+    households in burned buildings.

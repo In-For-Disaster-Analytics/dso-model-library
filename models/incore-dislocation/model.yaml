@@ -1,5 +1,4 @@
-# Catalog record for tools/register.py (step A6). Standard variable names are proposals until A6 checks them
-# against the existing catalog; nothing here has been written to the catalog yet.
+# Catalog record for tools/register.py. Standard variables are defined in registry/standard_variables.yaml.
 label: Household dislocation (IN-CORE)
 description: >-
   Allocates Census housing units to surveyed houses and estimates how many households are dislocated, using IN-CORE's
@@ -9,6 +8,7 @@ description: >-
   the summary therefore also reports the upper bound, every household in a burned house. Assumes one housing unit per
   house (single-family), which fits the Marshall Fire neighbourhoods but not apartment blocks.
 version: 0.1.0
+keywords: [household dislocation, housing, IN-CORE, Census]
 license: MIT  # wrapper; pyincore itself is MPL-2.0
 upstream:
   source: https://github.com/IN-CORE/pyincore
@@ -33,26 +33,27 @@ parameters:
 
 inputs:
   - app_input_name: buildings
-    standard_variable: building__post-fire_damage_status  # proposed; joins debris-volume's output
+    standard_variable: building__post-fire_damage_status  # joins debris-volume's output
     unit: "1"
     format: GeoJSON
   - app_input_name: blocks
-    standard_variable: census_block__boundary  # proposed
+    standard_variable: census_block__boundary
     unit: "1"
     format: GeoJSON
     source: Census TIGER/Line blocks (public)
   - app_input_name: housing_units
-    standard_variable: housing_unit__inventory  # proposed
+    standard_variable: housing_unit__inventory
     unit: "1"
     format: CSV
     source: pyncoda (npr99/intersect-community-data, MPL-2.0) from public Census tables; not yet generated
   - app_input_name: block_groups
-    standard_variable: census_block_group__demographic_shares  # proposed
+    standard_variable: census_block_group__demographic_shares
     unit: percent
     format: CSV
     source: pyincore-data CensusUtil.get_blockgroupdata_for_dislocation from public Census tables; not yet generated
   - app_input_name: value_loss
-    standard_variable: building__value_loss_distribution_parameters  # proposed
+    in_flow: false  # optional app input a flow never supplies; the flow step leaves it out
+    standard_variable: building__value_loss_distribution_parameters
     unit: "1"
     format: CSV
     optional: true
@@ -62,10 +63,10 @@ inputs:
 
 outputs:
   - archived_file: dislocation_by_block_group.csv
-    standard_variable: household__dislocation_count  # proposed
+    standard_variable: household__dislocation_count
     unit: households
     format: CSV
   - archived_file: summary.json
-    standard_variable: household__dislocation_count_bounds  # proposed
+    standard_variable: household__dislocation_count_bounds
     unit: households
     format: JSON
