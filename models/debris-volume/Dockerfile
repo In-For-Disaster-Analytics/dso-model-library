@@ -3,8 +3,9 @@ FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# rasterio's wheel bundles GDAL but links the system expat library.
-RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
+# Debian security updates (the pinned base can lag), and expat, which the rasterio GDAL wheel links.
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends libexpat1 \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.lock /code/requirements.lock
 RUN pip install --require-hashes --only-binary=:all: -r /code/requirements.lock

@@ -1,0 +1,27 @@
+name: debris-volume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - models/debris-volume/**
+      - .github/workflows/debris-volume.yml
+      - .github/workflows/model-image.yml
+  pull_request:
+    paths:
+      - models/debris-volume/**
+      - .github/workflows/debris-volume.yml
+      - .github/workflows/model-image.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  image:
+    permissions:
+      contents: read
+      packages: write  # used only by the publish job, which runs only for pushes to main
+    uses: ./.github/workflows/model-image.yml
+    with:
+      model: debris-volume
+      publish: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}

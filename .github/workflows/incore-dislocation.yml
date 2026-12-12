@@ -1,0 +1,27 @@
+name: incore-dislocation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - models/incore-dislocation/**
+      - .github/workflows/incore-dislocation.yml
+      - .github/workflows/model-image.yml
+  pull_request:
+    paths:
+      - models/incore-dislocation/**
+      - .github/workflows/incore-dislocation.yml
+      - .github/workflows/model-image.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  image:
+    permissions:
+      contents: read
+      packages: write  # used only by the publish job, which runs only for pushes to main
+    uses: ./.github/workflows/model-image.yml
+    with:
+      model: incore-dislocation
+      publish: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}

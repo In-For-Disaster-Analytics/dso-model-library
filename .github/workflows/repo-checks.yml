@@ -1,0 +1,31 @@
+# Data rule: survey data, lidar products and household-level data never go into this repository.
+name: repo-checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  no-data-files:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Block large files and data formats
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            size=$(stat -c %s "$f")
+            if [ "$size" -gt 1048576 ]; then echo "::error file=$f::larger than 1 MB ($size bytes)"; bad=1; fi
+            case "${f,,}" in
+              *.tif|*.tiff|*.laz|*.las|*.npy|*.npz|*.gpkg|*.shp|*.dbf|*.parquet|*.zip|*.pdf)
+                echo "::error file=$f::data or document file type is not allowed"; bad=1 ;;
+            esac
+          done < <(git ls-files)
+          exit $bad
