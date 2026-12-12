@@ -1,0 +1,14 @@
+# Survey data, lidar products and household-level data never go in this repository.
+*.tif
+*.tiff
+*.laz
+*.las
+*.npy
+*.gpkg
+output/
+out*/
+data/
+__pycache__/
+*.egg-info/
+.venv/
+.DS_Store

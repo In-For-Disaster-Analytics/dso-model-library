@@ -1,0 +1,9 @@
+incore-dislocation
+This image runs pyincore 1.23.0 (https://github.com/IN-CORE/pyincore, tag v1.23.0, commit
+9d4a979ecf342d0e3e4e796afd2f2efa828da2bc), Copyright the Board of Trustees of the University of Illinois and
+contributors, under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/). pyincore is installed unmodified
+from PyPI; its source is available at the address above and its license file is in the installed package metadata.
+Other Python dependencies are installed from PyPI at the versions and hashes in requirements.lock, each under its
+own license (geopandas, pandas, numpy, scipy, shapely, pyproj, rasterio, fiona and pyogrio bundle GDAL/PROJ/GEOS,
+matplotlib, networkx, pyomo, rtree, requests and others). Base image: python:3.12-slim.
+The wrapper code in /code/src is from https://github.com/In-For-Disaster-Analytics/dso-model-library under the MIT License.

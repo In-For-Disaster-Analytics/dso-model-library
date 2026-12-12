@@ -1,0 +1,129 @@
+{
+  "id": "dso-incore-dislocation",
+  "version": "0.1.0",
+  "description": "Households dislocated by building damage: IN-CORE housing unit allocation and population dislocation (pyincore 1.23.0, offline) on debris-volume's buildings.",
+  "owner": "${apiUserId}",
+  "enabled": true,
+  "runtime": "SINGULARITY",
+  "runtimeOptions": [
+    "SINGULARITY_RUN"
+  ],
+  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-incore-dislocation@sha256:REPLACE_IN_A4",
+  "jobType": "BATCH",
+  "maxJobs": -1,
+  "maxJobsPerUser": -1,
+  "strictFileInputs": true,
+  "jobAttributes": {
+    "description": null,
+    "dynamicExecSystem": false,
+    "execSystemId": "ls6",
+    "execSystemExecDir": "${JobWorkingDir}",
+    "execSystemInputDir": "${JobWorkingDir}",
+    "execSystemOutputDir": "${JobWorkingDir}/output",
+    "execSystemLogicalQueue": "vm-small",
+    "archiveSystemId": "cloud.data",
+    "archiveSystemDir": "HOST_EVAL($HOME)/tapis-jobs-archive/${JobCreateDate}/${JobName}-${JobUUID}",
+    "archiveOnAppError": true,
+    "isMpi": false,
+    "mpiCmd": null,
+    "cmdPrefix": null,
+    "parameterSet": {
+      "appArgs": [
+        {
+          "name": "seed",
+          "description": "First random seed; iterations use seed, seed+1, ...",
+          "inputMode": "INCLUDE_BY_DEFAULT",
+          "arg": "1111"
+        },
+        {
+          "name": "iterations",
+          "description": "Number of allocation and dislocation draws.",
+          "inputMode": "INCLUDE_BY_DEFAULT",
+          "arg": "10"
+        }
+      ],
+      "schedulerOptions": [
+        {
+          "name": "TACC Scheduler Profile",
+          "description": "Scheduler profile for HPC clusters at TACC",
+          "inputMode": "FIXED",
+          "arg": "--tapis-profile tacc-apptainer",
+          "notes": {
+            "isHidden": true
+          }
+        }
+      ],
+      "envVariables": [],
+      "archiveFilter": {
+        "includes": [],
+        "excludes": [],
+        "includeLaunchFiles": true
+      }
+    },
+    "fileInputs": [
+      {
+        "name": "buildings",
+        "description": "buildings.geojson from the debris-volume model.",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/buildings.geojson"
+      },
+      {
+        "name": "blocks",
+        "description": "Census block polygons, same decade as the housing unit inventory (GeoJSON).",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/blocks.geojson"
+      },
+      {
+        "name": "housing_units",
+        "description": "Housing unit inventory, CSV (incore:housingUnitInventory), e.g. from pyncoda.",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/housing_units.csv"
+      },
+      {
+        "name": "block_groups",
+        "description": "Block group data, CSV (incore:blockGroupData: bgid, pblackbg, phispbg).",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/block_groups.csv"
+      },
+      {
+        "name": "value_loss",
+        "description": "Value loss parameters, CSV (damagestate, alpha, beta, lb, ub). Default: Bai, Hueste and Gardoni (2009) Table 9, built in.",
+        "inputMode": "OPTIONAL",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/value_loss.csv"
+      }
+    ],
+    "fileInputArrays": [],
+    "nodeCount": 1,
+    "coresPerNode": 1,
+    "memoryMB": 8000,
+    "maxMinutes": 60,
+    "subscriptions": [],
+    "tags": []
+  },
+  "tags": [
+    "portalName: ALL"
+  ],
+  "notes": {
+    "label": "Household dislocation (IN-CORE)",
+    "helpUrl": "https://github.com/In-For-Disaster-Analytics/dso-model-library/tree/main/models/incore-dislocation",
+    "helpText": "Allocates housing units to surveyed houses and estimates dislocated households with IN-CORE's models. Burned houses get complete damage, standing houses none, unclear houses are left out. Outputs dislocation_by_block_group.csv and summary.json.",
+    "hideNodeCountAndCoresPerNode": true,
+    "isInteractive": false,
+    "category": "Data Processing",
+    "queueFilter": [
+      "vm-small",
+      "development",
+      "normal"
+    ]
+  }
+}

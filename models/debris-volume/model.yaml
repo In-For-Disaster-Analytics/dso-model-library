@@ -1,0 +1,81 @@
+# Catalog record for tools/register.py (step A6). Standard variable names are proposals until A6 checks them
+# against the existing catalog; nothing here has been written to the catalog yet.
+label: Post-fire debris volume
+description: >-
+  Labels each pre-fire house burned, standing or unclear by comparing a post-fire surface survey (for example a
+  drone survey) with pre-fire lidar, and measures, for burned houses, the pre-fire building volume, material left
+  above grade and open space below grade. Built for the Marshall Fire (Colorado, 2021) drone survey; checked there
+  against the original analysis only, not against debris haul records or other fires.
+version: 0.1.0
+license: MIT
+upstream:
+  source: this repository (models/debris-volume)
+  commit: null  # filled at A3
+readiness: runs-on-sample  # becomes runs-on-marshall-fire after the A7 run
+container:
+  image: ghcr.io/in-for-disaster-analytics/dso-debris-volume
+  digest: null  # filled at A4 from the published image
+tapis_app:
+  id: dso-debris-volume
+  version: 0.1.0
+  system: ls6
+  queue: vm-small
+
+parameters:
+  - name: vertical_offset
+    description: metres added to the post-fire surface, or "estimate"
+    default: estimate
+  - name: shift_east_m
+    unit: m
+    default: 0
+  - name: shift_north_m
+    unit: m
+    default: 0
+
+inputs:
+  - app_input_name: post_surface
+    standard_variable: land_surface__post-fire_elevation  # proposed
+    unit: m
+    format: GeoTIFF
+  - app_input_name: pre_ground
+    standard_variable: land_surface__bare-earth_elevation  # proposed
+    unit: m
+    format: GeoTIFF
+  - app_input_name: pre_surface
+    standard_variable: land_surface__pre-fire_elevation  # proposed
+    unit: m
+    format: GeoTIFF
+  - app_input_name: pre_buildings
+    standard_variable: building__presence  # proposed
+    unit: "1"
+    format: GeoTIFF
+    optional: true
+  - app_input_name: footprints
+    standard_variable: building__footprint  # proposed
+    unit: "1"
+    format: GeoJSON
+    optional: true
+
+outputs:
+  - archived_file: output/buildings.geojson
+    standard_variable: building__post-fire_damage_status  # proposed; also carries per-building volumes (m3)
+    unit: "1"
+    format: GeoJSON
+  - archived_file: output/summary.json
+    standard_variable: burned_building__debris_volume  # proposed
+    unit: m3
+    format: JSON
+
+validation:
+  - case: Marshall Fire drone survey, USGS 3DEP pre-fire lidar, Microsoft US Building Footprints (2018-2019 imagery)
+    date: 2026-12-11 (local and in the container; labels checked by Claude against the drone orthophoto, not by a person)
+    result: >-
+      115 houses: 51 burned, 59 standing, 5 unclear. By eye all 51 burned and all 59 standing are right; of the
+      unclear, 3 are burned houses with walls still up and 2 are standing houses at the warped edge of the survey.
+      Burned pre-fire volume 56,335 m3 (59,368 m3 with the 3 walls-up houses). Vertical offset estimated at
+      17.59 m (hand-set 17.63 m), same labels.
+  - case: same survey with the lidar building class instead of footprints (the original analysis's mask)
+    result: >-
+      Original analysis 54 burned / 57 standing; refactor 54 / 54 / 3 unclear. Orthophoto check: the lidar class
+      caught trees (3 "burned", 1 "standing", 2 "unclear") and merged neighbouring houses, and one burned house with
+      walls up was called standing. Footprints are now the preferred input.

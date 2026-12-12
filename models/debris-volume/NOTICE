@@ -1,0 +1,5 @@
+debris-volume
+Code in this image: the debris-volume package (this repository) and its Python dependencies, installed from
+PyPI at the versions and hashes in requirements.lock: numpy (BSD-3-Clause), rasterio (BSD-3-Clause, bundles GDAL,
+PROJ and GEOS under their own licenses), affine (BSD-3-Clause), attrs (MIT), certifi (MPL-2.0), click
+(BSD-3-Clause), pyparsing (MIT). Base image: python:3.12-slim (Debian, Python Software Foundation License).

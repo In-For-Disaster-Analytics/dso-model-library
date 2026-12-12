@@ -1,0 +1,135 @@
+{
+  "id": "dso-debris-volume",
+  "version": "0.1.0",
+  "description": "Post-fire building status (burned, standing, unclear) and debris volume from a post-fire surface survey and pre-fire lidar.",
+  "owner": "${apiUserId}",
+  "enabled": true,
+  "runtime": "SINGULARITY",
+  "runtimeOptions": [
+    "SINGULARITY_RUN"
+  ],
+  "containerImage": "docker://ghcr.io/in-for-disaster-analytics/dso-debris-volume@sha256:REPLACE_IN_A4",
+  "jobType": "BATCH",
+  "maxJobs": -1,
+  "maxJobsPerUser": -1,
+  "strictFileInputs": true,
+  "jobAttributes": {
+    "description": null,
+    "dynamicExecSystem": false,
+    "execSystemId": "ls6",
+    "execSystemExecDir": "${JobWorkingDir}",
+    "execSystemInputDir": "${JobWorkingDir}",
+    "execSystemOutputDir": "${JobWorkingDir}/output",
+    "execSystemLogicalQueue": "vm-small",
+    "archiveSystemId": "cloud.data",
+    "archiveSystemDir": "HOST_EVAL($HOME)/tapis-jobs-archive/${JobCreateDate}/${JobName}-${JobUUID}",
+    "archiveOnAppError": true,
+    "isMpi": false,
+    "mpiCmd": null,
+    "cmdPrefix": null,
+    "parameterSet": {
+      "appArgs": [
+        {
+          "name": "vertical_offset",
+          "description": "Metres added to the post-fire surface to match the pre-fire datum, or 'estimate' to estimate it from open ground.",
+          "inputMode": "INCLUDE_BY_DEFAULT",
+          "arg": "estimate"
+        },
+        {
+          "name": "shift_east_m",
+          "description": "Move the pre-fire grids this many metres east to line up with the post-fire survey.",
+          "inputMode": "INCLUDE_BY_DEFAULT",
+          "arg": "0"
+        },
+        {
+          "name": "shift_north_m",
+          "description": "Move the pre-fire grids this many metres north to line up with the post-fire survey.",
+          "inputMode": "INCLUDE_BY_DEFAULT",
+          "arg": "0"
+        }
+      ],
+      "schedulerOptions": [
+        {
+          "name": "TACC Scheduler Profile",
+          "description": "Scheduler profile for HPC clusters at TACC",
+          "inputMode": "FIXED",
+          "arg": "--tapis-profile tacc-apptainer",
+          "notes": {
+            "isHidden": true
+          }
+        }
+      ],
+      "envVariables": [],
+      "archiveFilter": {
+        "includes": [],
+        "excludes": [],
+        "includeLaunchFiles": true
+      }
+    },
+    "fileInputs": [
+      {
+        "name": "post_surface",
+        "description": "Post-fire surface model, GeoTIFF in a projected coordinate system (metres).",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/post_surface.tif"
+      },
+      {
+        "name": "pre_ground",
+        "description": "Pre-fire bare-earth model, GeoTIFF; sets the analysis grid.",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/pre_ground.tif"
+      },
+      {
+        "name": "pre_surface",
+        "description": "Pre-fire surface model, GeoTIFF.",
+        "inputMode": "REQUIRED",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/pre_surface.tif"
+      },
+      {
+        "name": "pre_buildings",
+        "description": "Pre-fire building raster, GeoTIFF (non-zero = building). Used only without footprints; lidar building classes also catch trees.",
+        "inputMode": "OPTIONAL",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/pre_buildings.tif"
+      },
+      {
+        "name": "footprints",
+        "description": "Pre-fire building footprints, GeoJSON (e.g. Microsoft US Building Footprints, ODbL). Preferred over pre_buildings.",
+        "inputMode": "OPTIONAL",
+        "autoMountLocal": true,
+        "sourceUrl": null,
+        "targetPath": "data/footprints.geojson"
+      }
+    ],
+    "fileInputArrays": [],
+    "nodeCount": 1,
+    "coresPerNode": 1,
+    "memoryMB": 8000,
+    "maxMinutes": 30,
+    "subscriptions": [],
+    "tags": []
+  },
+  "tags": [
+    "portalName: ALL"
+  ],
+  "notes": {
+    "label": "Post-fire debris volume",
+    "helpUrl": "https://github.com/In-For-Disaster-Analytics/dso-model-library/tree/main/models/debris-volume",
+    "helpText": "Labels each pre-fire house burned, standing or unclear from the post-fire height, and measures the pre-fire volume of burned houses, material above grade and open space below grade. Outputs buildings.geojson and summary.json.",
+    "hideNodeCountAndCoresPerNode": true,
+    "isInteractive": false,
+    "category": "Data Processing",
+    "queueFilter": [
+      "vm-small",
+      "development",
+      "normal"
+    ]
+  }
+}

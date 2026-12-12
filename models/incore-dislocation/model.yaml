@@ -1,0 +1,71 @@
+# Catalog record for tools/register.py (step A6). Standard variable names are proposals until A6 checks them
+# against the existing catalog; nothing here has been written to the catalog yet.
+label: Household dislocation (IN-CORE)
+description: >-
+  Allocates Census housing units to surveyed houses and estimates how many households are dislocated, using IN-CORE's
+  housing unit allocation and population dislocation analyses (pyincore, run offline). Burned houses are given
+  complete damage, standing houses none, unclear houses are left out and counted. IN-CORE's dislocation model
+  (Lin, Peacock, Lu and Zhang 2008, a logistic regression on value loss) was not developed or validated for wildfire;
+  the summary therefore also reports the upper bound, every household in a burned house. Assumes one housing unit per
+  house (single-family), which fits the Marshall Fire neighbourhoods but not apartment blocks.
+version: 0.1.0
+license: MIT  # wrapper; pyincore itself is MPL-2.0
+upstream:
+  source: https://github.com/IN-CORE/pyincore
+  version: 1.23.0
+  commit: 9d4a979ecf342d0e3e4e796afd2f2efa828da2bc  # tag v1.23.0; installed from PyPI by hash
+  license: MPL-2.0
+readiness: runs-on-sample  # synthetic tables only; real inputs pending (see inputs below)
+container:
+  image: ghcr.io/in-for-disaster-analytics/dso-incore-dislocation
+  digest: null  # filled at A4
+tapis_app:
+  id: dso-incore-dislocation
+  version: 0.1.0
+  system: ls6
+  queue: vm-small
+
+parameters:
+  - name: seed
+    default: 1111
+  - name: iterations
+    default: 10
+
+inputs:
+  - app_input_name: buildings
+    standard_variable: building__post-fire_damage_status  # proposed; joins debris-volume's output
+    unit: "1"
+    format: GeoJSON
+  - app_input_name: blocks
+    standard_variable: census_block__boundary  # proposed
+    unit: "1"
+    format: GeoJSON
+    source: Census TIGER/Line blocks (public)
+  - app_input_name: housing_units
+    standard_variable: housing_unit__inventory  # proposed
+    unit: "1"
+    format: CSV
+    source: pyncoda (npr99/intersect-community-data, MPL-2.0) from public Census tables; not yet generated
+  - app_input_name: block_groups
+    standard_variable: census_block_group__demographic_shares  # proposed
+    unit: percent
+    format: CSV
+    source: pyincore-data CensusUtil.get_blockgroupdata_for_dislocation from public Census tables; not yet generated
+  - app_input_name: value_loss
+    standard_variable: building__value_loss_distribution_parameters  # proposed
+    unit: "1"
+    format: CSV
+    optional: true
+    source: >-
+      Built in (params/value_loss_bai2009.csv): Bai, Hueste and Gardoni (2009) Table 9, earthquake structural damage
+      factors, converted to Beta parameters (params/README.md). A job input replaces it.
+
+outputs:
+  - archived_file: output/dislocation_by_block_group.csv
+    standard_variable: household__dislocation_count  # proposed
+    unit: households
+    format: CSV
+  - archived_file: output/summary.json
+    standard_variable: household__dislocation_count_bounds  # proposed
+    unit: households
+    format: JSON
