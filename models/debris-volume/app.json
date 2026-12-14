@@ -57,6 +57,15 @@
           "notes": {
             "isHidden": true
           }
+        },
+        {
+          "name": "TACC Allocation",
+          "description": "Charge job to TACC allocation/project.",
+          "inputMode": "FIXED",
+          "arg": "-A PT2050-DataX",
+          "notes": {
+            "isHidden": true
+          }
         }
       ],
       "envVariables": [],
